@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!--
+    SÉCURITÉ : Content-Security-Policy stricte.
+    - aucun script inline, aucun domaine tiers : tout vient de ce site ('self').
+    - Si un jour tu ajoutes des statistiques (Plausible, Umami…), il faudra ajouter
+      leur domaine dans script-src et connect-src (voir README).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!--
+    SEO + APERÇUS DE PARTAGE (Discord, WhatsApp, X, iMessage…)
+    ⚠️ Les robots d'aperçu ne lancent PAS le JavaScript : ces balises doivent
+    rester écrites ici, en dur. Pense à les mettre à jour à la main
+    (nom, description, et surtout l'URL complète de ton site).
+  -->
+  <title>nooolhan · Tous mes liens</title>
+  <meta name="description" content="Entrepreneur · SaaS (SkinView, MindPlan) et musique. Voici tout ce que je fais dans ma vie.">
+  <meta name="theme-color" content="#0e0c1c">
+  <link rel="canonical" href="https://theuserdoesnotexist.github.io/NooolhangocrazyyyLinkLS/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="nooolhan">
+  <meta property="og:title" content="nooolhan · Tous mes liens">
+  <meta property="og:description" content="Entrepreneur · SaaS (SkinView, MindPlan) et musique. Voici tout ce que je fais dans ma vie.">
+  <meta property="og:url" content="https://theuserdoesnotexist.github.io/NooolhangocrazyyyLinkLS/">
+  <meta property="og:image" content="https://theuserdoesnotexist.github.io/NooolhangocrazyyyLinkLS/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Photo et nom de nooolhan">
+  <meta property="og:locale" content="fr_FR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="nooolhan · Tous mes liens">
+  <meta name="twitter:description" content="Entrepreneur · SaaS (SkinView, MindPlan) et musique. Voici tout ce que je fais dans ma vie.">
+  <meta name="twitter:image" content="https://theuserdoesnotexist.github.io/NooolhangocrazyyyLinkLS/assets/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Préchargements : police principale + bannière (élément le plus visible) -->
+  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/banner.webp" as="image" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Barre de progression du chargement -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <!-- ===== Arrière-plan : bannière + voile + particules + halo du curseur ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__fallback"></div>
+    <!-- Pulsation au rythme de la musique (mix DJ) -->
+    <div class="bg__pulse">
+    <div class="bg__layer bg__layer--sharp">
+      <picture>
+        <source id="banner-webp" type="image/webp" srcset="assets/banner.webp">
+        <img id="banner" class="bg__img" src="assets/banner.jpg" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <!-- Copie floutée de la bannière : son opacité augmente quand on descend -->
+    <div class="bg__layer bg__layer--blur">
+      <!-- src rempli par script.js avec la même image que la bannière (pas de double téléchargement) -->
+      <img id="banner-blur" class="bg__img" width="1600" height="900" alt="" decoding="async" hidden>
+    </div>
+    <!-- Clips des prods pendant le mix DJ (vidéos ajoutées par script.js) -->
+    <div class="bg__videos"></div>
+    </div>
+    <div class="bg__veil"></div>
+    <!-- Éclair coloré sur les kicks -->
+    <div class="bg__flash"></div>
+  </div>
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <!-- Spectre audio du mix DJ (bas de l'écran) -->
+  <canvas class="spectrum" id="spectrum" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#liens" data-i18n="skip">Aller directement aux liens</a>
+
+  <!-- ===== Barre d'outils : langue, partager, QR code, thème ===== -->
+  <div class="toolbar">
+    <!-- Sélecteur de langue (le menu est rempli par script.js) -->
+    <div class="lang">
+      <button class="tool tool--lang" id="btn-lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Changer de langue" data-i18n-aria="language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span class="tool__code" id="lang-code" aria-hidden="true">FR</span>
+      </button>
+      <ul class="lang__menu" id="lang-menu" hidden></ul>
+    </div>
+    <button class="tool" id="btn-share" type="button" aria-label="Partager cette page" data-i18n-aria="share">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+    <button class="tool" id="btn-qr" type="button" aria-label="Afficher le QR code de la page" data-i18n-aria="qr" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M17 17h4v4h-4z"/></svg>
+    </button>
+    <button class="tool" id="btn-theme" type="button" aria-label="Passer au thème clair">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+
+  <main class="page" id="main">
+    <!-- ===== Profil ===== -->
+    <section class="profile" aria-labelledby="profile-name">
+      <div class="avatar">
+        <div class="avatar__ring" aria-hidden="true"></div>
+        <picture>
+          <!-- Version fixe si le visiteur a demandé moins d'animations -->
+          <source id="avatar-static" type="image/webp" srcset="assets/avatar-static.webp" media="(prefers-reduced-motion: reduce)">
+          <!-- Avatar animé (logo 3D) -->
+          <source id="avatar-webp" type="image/webp" srcset="assets/avatar.webp">
+          <img id="avatar" class="avatar__img" src="assets/avatar.jpg" width="240" height="240" alt="Logo de nooolhan" decoding="async">
+        </picture>
+      </div>
+
+      <div class="card profile__card">
+        <p class="status" id="status" hidden>
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__text" id="status-text"></span>
+        </p>
+
+        <h1 class="name" id="profile-name">
+          <span id="name-text">nooolhan</span>
+          <!-- Logo à la place du nom si "logo" est rempli dans links.json -->
+          <img class="name__logo" id="name-logo" width="429" height="122" alt="" hidden>
+          <img class="name__badge" id="verified" src="assets/icons/verified.svg" width="22" height="22" alt="(compte vérifié)" data-i18n-alt="verified" hidden>
+        </h1>
+
+        <p class="bio">
+          <!-- Texte complet pour les lecteurs d'écran ; la version "machine à écrire" est décorative -->
+          <span class="sr-only" id="bio-full"></span>
+          <!-- "ghost" invisible : réserve la place du texte final pour éviter que la page saute -->
+          <span class="bio__ghost" id="bio-ghost" aria-hidden="true"></span>
+          <span class="bio__typed" id="bio-typed" aria-hidden="true"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Message d'erreur (JSON invalide, etc.) -->
+    <div class="notice notice--error" id="error" role="alert" hidden></div>
+    <!-- Avertissement mode fichier local -->
+    <div class="notice notice--info" id="offline-note" role="status" hidden></div>
+
+    <!-- ===== Liens ===== -->
+    <nav class="links-nav" id="liens" aria-label="Mes liens" data-i18n-aria="navLinks" tabindex="-1">
+      <!-- Rempli par script.js : un titre de section + une liste par groupe de liens -->
+      <div id="links"></div>
+    </nav>
+
+    <!-- ===== Réseaux sociaux ===== -->
+    <nav class="socials-nav" aria-label="Mes réseaux sociaux" data-i18n-aria="navSocials">
+      <ul class="socials" id="socials"></ul>
+    </nav>
+
+    <noscript>
+      <p class="notice notice--error">Cette page a besoin de JavaScript pour afficher les liens.</p>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> <span id="footer-name">nooolhan</span></p>
+  </footer>
+
+  <!-- ===== Fenêtre QR code (bonus) ===== -->
+  <dialog class="qr" id="qr-dialog" aria-labelledby="qr-title">
+    <h2 class="qr__title" id="qr-title" data-i18n="qrTitle">Scanne pour ouvrir la page</h2>
+    <canvas class="qr__canvas" id="qr-canvas" width="264" height="264" role="img" aria-label="QR code de la page" data-i18n-aria="qrAlt"></canvas>
+    <p class="qr__url" id="qr-url"></p>
+    <div class="qr__actions">
+      <a class="btn" id="qr-download" download="qr-code.png" href="#" data-i18n="download">Télécharger</a>
+      <button class="btn btn--ghost" id="qr-close" type="button" data-i18n="close">Fermer</button>
+    </div>
+  </dialog>
+
+  <!-- ===== Lecteur "Mix DJ" (affiché si links.json > music contient des prods) ===== -->
+  <div class="player" id="player" data-state="idle" hidden>
+    <button class="player__play" id="player-play" type="button" aria-label="Écouter mes prods" aria-pressed="false">
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      <span class="player__spinner" aria-hidden="true"></span>
+    </button>
+    <div class="player__info" aria-live="polite">
+      <span class="player__label">
+        <span class="player__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="player-label">Mix DJ</span>
+      </span>
+      <span class="player__title" id="player-title">Écouter mes prods</span>
+    </div>
+    <button class="player__next" id="player-next" type="button" aria-label="Prod suivante" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13l9-6.5zM16 5h2.5v14H16z"/></svg>
+    </button>
+  </div>
+
+  <!-- Petite notification ("Lien copié !") -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

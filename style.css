@@ -1,0 +1,1175 @@
+/* ==========================================================================
+   STYLE — page de liens perso
+   --------------------------------------------------------------------------
+   Repères pour personnaliser :
+   - Couleurs d'accent : se changent dans links.json (theme.accent / accent2),
+     script.js les injecte dans --accent et --accent2 ci-dessous.
+   - Couleurs des thèmes sombre / clair : blocs [data-theme="dark"] / [data-theme="light"].
+   - Police : bloc @font-face juste en dessous.
+   - Largeur max de la colonne : --maxw.
+   ========================================================================== */
+
+/* ---------- Police auto-hébergée (Inter, licence OFL) ----------
+   Pour changer de police : dépose tes fichiers .woff2 dans assets/fonts/,
+   modifie les 3 blocs ci-dessous et la variable --font. */
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variables globales ---------- */
+:root {
+  /* Accents (valeurs par défaut, remplacées par links.json) */
+  --accent: #7c5cff;
+  --accent2: #ff5ca8;
+  --accent-rgb: 124 92 255;
+  --accent2-rgb: 255 92 168;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --maxw: 520px;          /* largeur max de la colonne sur ordi */
+  --radius: 18px;         /* arrondi des cartes de liens */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --live: #ff3d5a;        /* couleur du point de statut */
+}
+
+/* ---------- Thème sombre (par défaut) ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0c1c;
+  --text: #ffffff;
+  --text-2: rgb(255 255 255 / .8);
+  --glass: rgb(255 255 255 / .08);
+  --glass-hover: rgb(255 255 255 / .12);
+  --glass-strong: rgb(22 19 40 / .9);   /* repli si backdrop-filter absent */
+  --glass-border: rgb(255 255 255 / .16);
+  --veil-top: rgb(10 8 22 / .2);
+  --veil-mid: rgb(10 8 22 / .8);
+  --veil-bottom: rgb(10 8 22 / .9);
+  --shadow: 0 18px 40px -18px rgb(0 0 0 / .7);
+  --focus: #ffffff;
+  --icon-filter: none;                  /* icônes SVG blanches telles quelles */
+}
+
+/* ---------- Thème clair ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f2ff;
+  --text: #15121f;
+  --text-2: #464159;
+  --glass: rgb(255 255 255 / .6);
+  --glass-hover: rgb(255 255 255 / .75);
+  --glass-strong: rgb(255 255 255 / .94);
+  --glass-border: rgb(255 255 255 / .85);
+  --veil-top: rgb(246 244 255 / .1);
+  --veil-mid: rgb(246 244 255 / .8);
+  --veil-bottom: rgb(246 244 255 / .92);
+  --shadow: 0 18px 40px -20px rgb(40 20 90 / .35);
+  --focus: #2a1a9e;
+  --icon-filter: invert(.88);           /* icônes blanches -> quasi noires */
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Focus clavier bien visible */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 50%;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translate(-50%, -200%);
+}
+.skip-link:focus { transform: translate(-50%, 0); }
+
+/* ==========================================================================
+   ARRIÈRE-PLAN
+   ========================================================================== */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Repli : dégradé animé aux couleurs d'accent (visible si la bannière ne charge pas) */
+.bg__fallback {
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 30% 30%, rgb(var(--accent-rgb) / .75), transparent 42%),
+    radial-gradient(circle at 70% 55%, rgb(var(--accent2-rgb) / .6), transparent 42%),
+    radial-gradient(circle at 45% 80%, rgb(var(--accent-rgb) / .45), transparent 40%);
+  animation: bg-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+/* Quand la bannière est chargée, inutile de faire tourner l'animation dessous */
+.has-banner .bg__fallback { animation-play-state: paused; }
+
+@keyframes bg-drift {
+  from { transform: translate3d(-6%, 4%, 0) rotate(0deg) scale(1); }
+  to   { transform: translate3d(6%, -5%, 0) rotate(25deg) scale(1.1); }
+}
+
+/* Calques de bannière : plus hauts que l'écran pour laisser de la marge à la parallaxe */
+.bg__layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6%;
+  height: 124%;
+  will-change: transform;
+}
+.bg__layer picture { display: contents; }
+.bg__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.no-banner .bg__layer { display: none; }
+
+/* Copie floutée : son opacité monte au défilement (on n'anime que l'opacité, pas le flou) */
+.bg__layer--blur { opacity: 0; }
+.bg__layer--blur .bg__img {
+  filter: blur(24px) saturate(1.15);
+  transform: scale(1.08);
+}
+
+/* Voile pour garantir la lisibilité du texte, quelle que soit l'image */
+.bg__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(var(--accent-rgb) / .22), transparent 70%),
+    linear-gradient(180deg, var(--veil-top) 0%, var(--veil-mid) 30%, var(--veil-bottom) 62%);
+}
+
+/* Particules (canvas) */
+.particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Halo lumineux qui suit la souris (ordi uniquement) */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / .2) 0%, rgb(var(--accent2-rgb) / .1) 35%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+  will-change: transform;
+}
+.cursor-glow.is-active { opacity: 1; }
+
+/* ==========================================================================
+   CHARGEMENT : barre de progression + fondu d'ouverture
+   ========================================================================== */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 200;
+  pointer-events: none;
+  transition: opacity .4s ease .3s;
+}
+.progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: progress-wait 1.6s var(--ease) forwards;
+}
+.is-ready .progress__bar { animation: none; transform: scaleX(1); transition: transform .3s ease; }
+.is-ready .progress { opacity: 0; }
+
+@keyframes progress-wait { to { transform: scaleX(.75); } }
+
+.page,
+.toolbar,
+/* 'backwards' et non 'both' : une animation figée sur l'état final casserait le flou (backdrop-filter) des cartes */
+.footer { animation: fade-in .7s var(--ease) backwards; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ==========================================================================
+   BARRE D'OUTILS (partager, QR, thème)
+   ========================================================================== */
+.toolbar {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+}
+.tool {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .2s var(--ease);
+}
+.tool:hover { transform: scale(1.08); }
+.tool:active { transform: scale(.94); }
+.tool svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* ---------- Sélecteur de langue ---------- */
+.lang { position: relative; }
+.tool--lang {
+  width: auto;
+  gap: 6px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+}
+.tool__code {
+  font-size: .8125rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.lang__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 170px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 20px 50px -15px rgb(0 0 0 / .55);
+  animation: menu-in .18s var(--ease) backwards;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(.98); }
+}
+.lang__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: .9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+.lang__option:hover,
+.lang__option:focus-visible { background: var(--glass-hover); }
+.lang__option:focus-visible { outline-offset: -2px; }
+.lang__option[aria-current="true"] { font-weight: 800; }
+/* Petite coche sur la langue active */
+.lang__option[aria-current="true"]::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+/* Chinois : polices système adaptées (Inter n'a pas les caractères chinois) */
+:lang(zh) {
+  --font: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+}
+:lang(zh) .links-heading { letter-spacing: .08em; }
+
+/* Icône soleil en thème sombre (pour passer en clair), lune en thème clair */
+[data-theme="dark"] .icon-moon,
+[data-theme="light"] .icon-sun { display: none; }
+
+/* ==========================================================================
+   COLONNE PRINCIPALE
+   ========================================================================== */
+.page {
+  flex: 1;
+  width: min(100% - 32px, var(--maxw));
+  margin-inline: auto;
+  /* Espace en haut pour laisser voir la bannière, comme un en-tête de profil */
+  padding-top: clamp(130px, 26vh, 230px);
+  padding-bottom: 16px;
+}
+
+/* Carte "verre" réutilisable */
+.card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow);
+}
+
+/* ==========================================================================
+   PROFIL
+   ========================================================================== */
+.profile {
+  position: relative;
+  text-align: center;
+}
+
+/* Avatar qui chevauche le haut de la carte de profil */
+.avatar {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto -56px;
+}
+/* Anneau en dégradé qui tourne (façon "story") */
+.avatar__ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent2), #ffc15c, var(--accent));
+  animation: spin 6s linear infinite;
+  will-change: transform;
+}
+.avatar__img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--bg);
+  background: #0e0c1c; /* toujours sombre : le logo animé est blanc */
+  object-fit: cover;
+}
+
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.profile__card {
+  padding: 68px 22px 24px;
+  border-radius: 28px;
+  /* flou plus fort : le texte éventuel de la bannière ne doit pas gêner */
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  backdrop-filter: blur(30px) saturate(1.3);
+}
+
+/* Pastille de statut ("En live", "Nouvelle vidéo"…) */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 61 90 / .35);
+  background: rgb(255 61 90 / .14);
+  font-size: 13px;
+  font-weight: 600;
+}
+.status__dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+}
+.status__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--live);
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  from { transform: scale(1); opacity: .7; }
+  to   { transform: scale(3); opacity: 0; }
+}
+
+.name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.name__badge { width: 22px; height: 22px; flex: none; }
+
+/* Logo à la place du nom (logo blanc -> inversé en noir dans le thème clair) */
+.name__logo {
+  width: auto;
+  height: clamp(48px, 14vw, 60px);
+  max-width: calc(100% - 30px);
+  object-fit: contain;
+}
+[data-theme="light"] .name__logo { filter: invert(1); }
+
+/* Bio + effet machine à écrire */
+.bio {
+  position: relative;
+  margin: 8px auto 0;
+  max-width: 40ch;
+  color: var(--text-2);
+  font-size: .975rem;
+}
+.bio__ghost { visibility: hidden; }
+.bio__typed {
+  position: absolute;
+  inset: 0;
+}
+.bio__typed.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -.15em;
+  background: currentColor;
+  animation: blink .8s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ==========================================================================
+   MESSAGES (erreur JSON, mode fichier local)
+   ========================================================================== */
+.notice {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  font-size: .9rem;
+  text-align: left;
+}
+.notice--error { border-left: 4px solid #ff4d6a; }
+.notice--info { border-left: 4px solid var(--accent); }
+.notice strong { display: block; margin-bottom: 4px; }
+.notice code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgb(127 127 127 / .2);
+  font-size: .85em;
+}
+.notice p { margin: 4px 0 0; }
+
+/* ==========================================================================
+   LIENS
+   ========================================================================== */
+.links-nav:focus { outline: none; }
+
+.links {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Titre de section ("SaaS", "Musique"…) */
+.links-group + .links-group { margin-top: 10px; }
+.links-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 4px -4px;
+  color: var(--text-2);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+/* Petit trait dégradé après le titre */
+.links-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / .6), transparent);
+}
+
+/* Élément de liste : porte l'apparition en cascade + l'ombre de survol */
+.links__item {
+  position: relative;
+  animation: rise .6s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+/* Grande ombre colorée pré-dessinée : on n'anime que son opacité (performant) */
+.links__item::before {
+  content: "";
+  position: absolute;
+  inset: 8px 10px 0;
+  z-index: -1;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px -8px rgb(var(--accent-rgb) / .5);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 12px 16px 12px 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .3s var(--ease);
+}
+
+@media (hover: hover) {
+  .links__item:hover::before { opacity: 1; }
+  .link:hover { transform: translate3d(0, -3px, 0); }
+}
+.links__item:focus-within::before { opacity: 1; }
+.link:focus-visible { transform: translate3d(0, -3px, 0); }
+.link:active { transform: scale(.985); }
+
+/* Lueur qui suit la souris (position mise à jour par script.js) */
+.link__glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / .35), transparent 65%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .link:hover .link__glow { opacity: 1; }
+}
+
+/* Reflet lumineux qui balaie la carte au survol */
+.link__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .22) 50%, transparent 65%);
+  transform: translate3d(-110%, 0, 0);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .link:hover .link__sheen {
+    transform: translate3d(110%, 0, 0);
+    transition: transform .9s var(--ease);
+  }
+}
+
+/* Icône de la plateforme (carré arrondi à la couleur de la marque) */
+.link__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--brand, linear-gradient(135deg, var(--accent), var(--accent2)));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18);
+}
+.link__icon img { width: 22px; height: 22px; }
+.link__icon.is-light-brand img { filter: invert(1); }
+
+.link__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.link__title {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.link__desc {
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: .8125rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Petite flèche à droite qui glisse au survol */
+.link__arrow {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  opacity: .7;
+  filter: var(--icon-filter);
+  transition: transform .3s var(--ease), opacity .3s ease;
+}
+@media (hover: hover) {
+  .link:hover .link__arrow { transform: translate3d(4px, 0, 0); opacity: 1; }
+}
+.link:focus-visible .link__arrow { transform: translate3d(4px, 0, 0); opacity: 1; }
+
+/* Onde au clic (ripple) */
+.ripple {
+  position: absolute;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .45);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple .6s ease-out forwards;
+}
+@keyframes ripple {
+  to { transform: scale(40); opacity: 0; }
+}
+
+/* ---------- Liens mis en avant (highlight: true) ---------- */
+.link--highlight {
+  border-color: transparent;
+  background:
+    linear-gradient(135deg, rgb(var(--accent-rgb) / .3), rgb(var(--accent2-rgb) / .22)),
+    var(--glass);
+}
+.link--highlight .link__title { font-weight: 800; }
+
+/* Bordure en dégradé animé : un carré conique tourne derrière un masque en forme de cadre */
+.link__border {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.5px;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.link__border::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent2), #ffc15c, var(--accent2), var(--accent));
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: border-spin 4s linear infinite;
+  will-change: transform;
+}
+@keyframes border-spin {
+  to { transform: translate(-50%, -50%) rotate(1turn); }
+}
+/* Brillance qui passe régulièrement, même sans survol, pour attirer l'œil */
+.link--highlight .link__sheen {
+  animation: shine 4.5s var(--ease) 1.5s infinite;
+}
+@keyframes shine {
+  0%       { transform: translate3d(-110%, 0, 0); }
+  35%, 100% { transform: translate3d(110%, 0, 0); }
+}
+
+/* ==========================================================================
+   RÉSEAUX SOCIAUX
+   ========================================================================== */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.socials__item {
+  animation: rise .6s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms + 500ms);
+}
+.social {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .25s var(--ease);
+}
+/* Fond à la couleur officielle de la plateforme : on n'anime que l'opacité */
+.social::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand, var(--accent));
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.social img {
+  width: 22px;
+  height: 22px;
+  filter: var(--icon-filter);
+}
+.social:hover,
+.social:focus-visible { transform: scale(1.14); }
+.social:hover::before,
+.social:focus-visible::before { opacity: 1; }
+.social:hover img,
+.social:focus-visible img { filter: none; }
+.social.is-light-brand:hover img,
+.social.is-light-brand:focus-visible img { filter: invert(1); }
+
+/* ==========================================================================
+   PIED DE PAGE
+   ========================================================================== */
+.footer {
+  padding: 28px 16px calc(24px + env(safe-area-inset-bottom));
+  color: var(--text-2);
+  font-size: .8125rem;
+  text-align: center;
+}
+.footer p { margin: 0; }
+
+/* ==========================================================================
+   QR CODE (bonus) + boutons + toast
+   ========================================================================== */
+.qr {
+  width: min(100% - 32px, 340px);
+  padding: 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass-strong);
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .6);
+}
+.qr::backdrop {
+  background: rgb(8 6 18 / .6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.qr__title { margin: 0 0 16px; font-size: 1.125rem; font-weight: 800; }
+.qr__canvas {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: #fff;
+}
+.qr__url {
+  margin: 12px 0 0;
+  color: var(--text-2);
+  font-size: .8125rem;
+  overflow-wrap: anywhere;
+}
+.qr__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-weight: 600;
+  font-size: .9375rem;
+  text-decoration: none;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .3);
+}
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  text-shadow: none;
+}
+[data-theme="light"] .btn--ghost { border-color: rgb(0 0 0 / .2); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 150;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, 12px, 0);
+  transition: opacity .25s ease, transform .25s var(--ease);
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+/* ==========================================================================
+   MIX DJ : lecteur + fond qui réagit à la musique
+   ========================================================================== */
+.bg__pulse {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+/* Clips des prods : fondu ou coupe nette réglés par script.js (transition-duration) */
+.bg__videos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.bg__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s linear;
+  will-change: opacity;
+}
+.bg__video.is-on { opacity: 1; }
+/* Pendant le mix : voile un peu plus léger pour voir le clip */
+.is-mixing { --veil-mid: rgb(10 8 22 / .62); }
+.is-mixing[data-theme="light"] { --veil-mid: rgb(246 244 255 / .74); }
+
+/* Éclair coloré sur les kicks (opacité pilotée par script.js) */
+.bg__flash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 55% at 50% 100%, rgb(var(--accent2-rgb) / .35), transparent 70%),
+    radial-gradient(70% 50% at 50% 0%, rgb(var(--accent-rgb) / .3), transparent 70%);
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+/* Spectre audio en bas de l'écran, derrière le contenu */
+.spectrum {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 100%;
+  height: 26vh;
+  pointer-events: none;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+}
+.avatar { will-change: transform; }
+
+/* Lecteur flottant */
+.has-player .footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+.player {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / .6);
+  transform: translateX(-50%);
+  animation: player-in .6s var(--ease) .9s backwards;
+}
+@keyframes player-in {
+  from { opacity: 0; transform: translate(-50%, 24px); }
+}
+.player__play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  cursor: pointer;
+  transition: transform .2s var(--ease);
+}
+.player__play:hover { transform: scale(1.06); }
+.player__play:active { transform: scale(.94); }
+/* Halo qui invite à cliquer tant que le mix n'est pas lancé */
+.player[data-state="idle"] .player__play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  animation: pulse 2s ease-out infinite;
+  z-index: -1;
+}
+.player__play svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.player .icon-pause,
+.player__spinner { display: none; }
+.player[data-state="playing"] .icon-play,
+.player[data-state="loading"] .icon-play { display: none; }
+.player[data-state="playing"] .icon-pause { display: block; }
+.player[data-state="loading"] .player__spinner {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgb(255 255 255 / .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+.player__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.player__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.player__title {
+  max-width: 46vw;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: .9375rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Mini égaliseur animé */
+.player__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.player__eq i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(var(--accent2), var(--accent));
+  transform-origin: bottom;
+  transform: scaleY(.3);
+}
+.player[data-state="playing"] .player__eq i { animation: eq .9s ease-in-out infinite alternate; }
+.player__eq i:nth-child(2) { animation-delay: -.3s !important; }
+.player__eq i:nth-child(3) { animation-delay: -.6s !important; }
+.player__eq i:nth-child(4) { animation-delay: -.15s !important; }
+@keyframes eq {
+  from { transform: scaleY(.25); }
+  to   { transform: scaleY(1); }
+}
+.player__next {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.player__next:hover { background: var(--glass-hover); }
+.player__next svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Le toast passe au-dessus du lecteur */
+.has-player .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+/* ==========================================================================
+   REPLIS ET GARDE-FOUS
+   ========================================================================== */
+
+/* Navigateur sans backdrop-filter : fond semi-opaque pour garder la lisibilité */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  .link,
+  .social,
+  .tool { background: var(--glass-strong); }
+  .link--highlight {
+    background:
+      linear-gradient(135deg, rgb(var(--accent-rgb) / .3), rgb(var(--accent2-rgb) / .22)),
+      var(--glass-strong);
+  }
+}
+
+/* Appareils tactiles : pas de halo de curseur */
+@media (hover: none) {
+  .cursor-glow { display: none; }
+}
+
+/* Petits écrans */
+@media (max-width: 380px) {
+  .profile__card { padding-inline: 16px; }
+  .link { gap: 12px; padding-right: 12px; }
+}
+
+/* Effets désactivés via script.js (objet CONFIG) */
+.no-highlight-anim .link__border::before,
+.no-highlight-anim .link--highlight .link__sheen { animation: none; }
+.no-cascade .links__item,
+.no-cascade .socials__item { animation: none; }
+
+/* Mouvement réduit demandé par l'utilisateur : on coupe TOUTES les animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .particles,
+  .cursor-glow,
+  .link__glow,
+  .link__sheen,
+  .ripple { display: none !important; }
+}

@@ -1,0 +1,331 @@
+{
+  "languages": ["fr", "en", "es", "zh", "de", "pt"],
+  "defaultLanguage": "fr",
+  "profile": {
+    "name": "nooolhan",
+    "logo": "assets/logo.webp",
+    "bio": {
+      "fr": "Voici tout ce que je fais dans ma vie.",
+      "en": "Here's everything I do in my life.",
+      "es": "Aquí está todo lo que hago en mi vida.",
+      "zh": "这里是我生活中所做的一切。",
+      "de": "Hier ist alles, was ich in meinem Leben mache.",
+      "pt": "Aqui está tudo o que eu faço na minha vida."
+    },
+    "avatar": "assets/avatar.jpg",
+    "banner": "assets/banner.jpg",
+    "verified": true,
+    "status": {
+      "fr": "Entrepreneur",
+      "en": "Entrepreneur",
+      "es": "Emprendedor",
+      "zh": "创业者",
+      "de": "Unternehmer",
+      "pt": "Empreendedor"
+    }
+  },
+  "theme": {
+    "accent": "#7c5cff",
+    "accent2": "#ff5ca8"
+  },
+  "links": [
+    {
+      "section": "SaaS",
+      "title": "SkinView",
+      "url": "https://skinview.app/",
+      "icon": "project",
+      "description": {
+        "fr": "Essaie ton tatouage en 3D avant de passer sous l'aiguille",
+        "en": "Try your tattoo in 3D before going under the needle",
+        "es": "Prueba tu tatuaje en 3D antes de pasar por la aguja",
+        "zh": "纹身之前，先在 3D 中预览效果",
+        "de": "Probier dein Tattoo in 3D aus, bevor die Nadel kommt",
+        "pt": "Experimente sua tatuagem em 3D antes de encarar a agulha"
+      },
+      "highlight": true,
+      "enabled": true
+    },
+    {
+      "section": "SaaS",
+      "title": "MindPlan",
+      "url": "https://mindplan-planmylife.vercel.app/",
+      "icon": "globe",
+      "description": {
+        "fr": "Gère ta vie d'étudiant",
+        "en": "Manage your student life",
+        "es": "Organiza tu vida de estudiante",
+        "zh": "管理你的学生生活",
+        "de": "Organisiere dein Studentenleben",
+        "pt": "Organize sua vida de estudante"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Cybersécurité",
+        "en": "Cybersecurity",
+        "es": "Ciberseguridad",
+        "zh": "网络安全",
+        "de": "Cybersicherheit",
+        "pt": "Cibersegurança"
+      },
+      "title": "Root-Me",
+      "url": "https://www.root-me.org/TheUserDoesNotExist?lang=fr",
+      "icon": "rootme",
+      "description": {
+        "fr": "Mes challenges de hacking",
+        "en": "My hacking challenges",
+        "es": "Mis retos de hacking",
+        "zh": "我的黑客挑战",
+        "de": "Meine Hacking-Challenges",
+        "pt": "Meus desafios de hacking"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Cybersécurité",
+        "en": "Cybersecurity",
+        "es": "Ciberseguridad",
+        "zh": "网络安全",
+        "de": "Cybersicherheit",
+        "pt": "Cibersegurança"
+      },
+      "title": "TryHackMe",
+      "url": "https://tryhackme.com/p/NeverBrokeAgain",
+      "icon": "tryhackme",
+      "description": {
+        "fr": "Mon parcours en cybersécurité",
+        "en": "My cybersecurity journey",
+        "es": "Mi recorrido en ciberseguridad",
+        "zh": "我的网络安全之路",
+        "de": "Mein Weg in der Cybersicherheit",
+        "pt": "Minha jornada em cibersegurança"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Cybersécurité",
+        "en": "Cybersecurity",
+        "es": "Ciberseguridad",
+        "zh": "网络安全",
+        "de": "Cybersicherheit",
+        "pt": "Cibersegurança"
+      },
+      "title": "GitHub",
+      "url": "https://github.com/TheUserDoesNotExist",
+      "icon": "github",
+      "description": {
+        "fr": "Mon code",
+        "en": "My code",
+        "es": "Mi código",
+        "zh": "我的代码",
+        "de": "Mein Code",
+        "pt": "Meu código"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Musique",
+        "en": "Music",
+        "es": "Música",
+        "zh": "音乐",
+        "de": "Musik",
+        "pt": "Música"
+      },
+      "title": "YouTube · nooolhangocrazyyy",
+      "url": "https://www.youtube.com/@nooolhangocrazyyy",
+      "icon": "youtube",
+      "description": {
+        "fr": "Ma chaîne musique",
+        "en": "My music channel",
+        "es": "Mi canal de música",
+        "zh": "我的音乐频道",
+        "de": "Mein Musikkanal",
+        "pt": "Meu canal de música"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Musique",
+        "en": "Music",
+        "es": "Música",
+        "zh": "音乐",
+        "de": "Musik",
+        "pt": "Música"
+      },
+      "title": "YouTube · NbaNooolhan",
+      "url": "https://www.youtube.com/@NbaNooolhan",
+      "icon": "youtube",
+      "description": {
+        "fr": "Ma deuxième chaîne",
+        "en": "My second channel",
+        "es": "Mi segundo canal",
+        "zh": "我的第二个频道",
+        "de": "Mein zweiter Kanal",
+        "pt": "Meu segundo canal"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Musique",
+        "en": "Music",
+        "es": "Música",
+        "zh": "音乐",
+        "de": "Musik",
+        "pt": "Música"
+      },
+      "title": "BeatStars",
+      "url": "https://www.beatstars.com/nooolhangocrazyyy",
+      "icon": "beatstars",
+      "description": {
+        "fr": "Écoute mes prods",
+        "en": "Listen to my beats",
+        "es": "Escucha mis beats",
+        "zh": "听听我的伴奏",
+        "de": "Hör dir meine Beats an",
+        "pt": "Ouça meus beats"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Acheter ma musique",
+        "en": "Buy my music",
+        "es": "Compra mi música",
+        "zh": "购买我的音乐",
+        "de": "Meine Musik kaufen",
+        "pt": "Compre minha música"
+      },
+      "title": {
+        "fr": "Offre 1",
+        "en": "Offer 1",
+        "es": "Oferta 1",
+        "zh": "方案 1",
+        "de": "Angebot 1",
+        "pt": "Oferta 1"
+      },
+      "url": "https://buy.stripe.com/14AbJ35016pb2gz9eOfjG01",
+      "icon": "cart",
+      "description": {
+        "fr": "Paiement sécurisé via Stripe",
+        "en": "Secure payment via Stripe",
+        "es": "Pago seguro con Stripe",
+        "zh": "通过 Stripe 安全支付",
+        "de": "Sichere Zahlung über Stripe",
+        "pt": "Pagamento seguro via Stripe"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Acheter ma musique",
+        "en": "Buy my music",
+        "es": "Compra mi música",
+        "zh": "购买我的音乐",
+        "de": "Meine Musik kaufen",
+        "pt": "Compre minha música"
+      },
+      "title": {
+        "fr": "Offre 2",
+        "en": "Offer 2",
+        "es": "Oferta 2",
+        "zh": "方案 2",
+        "de": "Angebot 2",
+        "pt": "Oferta 2"
+      },
+      "url": "https://buy.stripe.com/bJe9AVfEF4h32gzbmWfjG02",
+      "icon": "cart",
+      "description": {
+        "fr": "Paiement sécurisé via Stripe",
+        "en": "Secure payment via Stripe",
+        "es": "Pago seguro con Stripe",
+        "zh": "通过 Stripe 安全支付",
+        "de": "Sichere Zahlung über Stripe",
+        "pt": "Pagamento seguro via Stripe"
+      },
+      "highlight": false,
+      "enabled": true
+    },
+    {
+      "section": {
+        "fr": "Acheter ma musique",
+        "en": "Buy my music",
+        "es": "Compra mi música",
+        "zh": "购买我的音乐",
+        "de": "Meine Musik kaufen",
+        "pt": "Compre minha música"
+      },
+      "title": {
+        "fr": "Offre 3",
+        "en": "Offer 3",
+        "es": "Oferta 3",
+        "zh": "方案 3",
+        "de": "Angebot 3",
+        "pt": "Oferta 3"
+      },
+      "url": "https://buy.stripe.com/6oU14p6459Bn4oH3UufjG03",
+      "icon": "cart",
+      "description": {
+        "fr": "Paiement sécurisé via Stripe",
+        "en": "Secure payment via Stripe",
+        "es": "Pago seguro con Stripe",
+        "zh": "通过 Stripe 安全支付",
+        "de": "Sichere Zahlung über Stripe",
+        "pt": "Pagamento seguro via Stripe"
+      },
+      "highlight": false,
+      "enabled": true
+    }
+  ],
+  "socials": [
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/nooolhangocrazyyy/",
+      "label": {
+        "fr": "Instagram musique (@nooolhangocrazyyy)",
+        "en": "Instagram music (@nooolhangocrazyyy)",
+        "es": "Instagram música (@nooolhangocrazyyy)",
+        "zh": "Instagram 音乐 (@nooolhangocrazyyy)",
+        "de": "Instagram Musik (@nooolhangocrazyyy)",
+        "pt": "Instagram música (@nooolhangocrazyyy)"
+      }
+    },
+    { "platform": "instagram", "url": "https://www.instagram.com/nooolhan/", "label": "Instagram (@nooolhan)" },
+    { "platform": "youtube", "url": "https://www.youtube.com/@nooolhangocrazyyy" },
+    { "platform": "beatstars", "url": "https://www.beatstars.com/nooolhangocrazyyy" },
+    { "platform": "github", "url": "https://github.com/TheUserDoesNotExist" }
+  ],
+  "music": {
+    "enabled": true,
+    "transitionBars": 8,
+    "artist": "nooolhangocrazyyy",
+    "tracks": [
+      { "title": "INDONESIA", "file": "assets/music/01-indonesia.mp3", "video": "assets/music/01-indonesia.mp4", "poster": "assets/music/01-indonesia.jpg", "bpm": 132, "key": "", "bars": 32, "exact": true },
+      { "title": "NOT OVER", "file": "assets/music/02-not-over.mp3", "video": "assets/music/02-not-over.mp4", "poster": "assets/music/02-not-over.jpg", "bpm": 140, "key": "C#m", "bars": 32, "exact": true },
+      { "title": "WW III", "file": "assets/music/03-ww-iii.mp3", "video": "assets/music/03-ww-iii.mp4", "poster": "assets/music/03-ww-iii.jpg", "bpm": 140, "key": "Bm", "bars": 32, "exact": true },
+      { "title": "CELLER", "file": "assets/music/04-celler.mp3", "video": "assets/music/04-celler.mp4", "poster": "assets/music/04-celler.jpg", "bpm": 140, "key": "D#m", "bars": 32, "exact": true },
+      { "title": "PRICE TAG", "file": "assets/music/05-price-tag.mp3", "video": "assets/music/05-price-tag.mp4", "poster": "assets/music/05-price-tag.jpg", "bpm": 141, "key": "A#m", "bars": 32, "exact": true },
+      { "title": "BEGGIN", "file": "assets/music/06-beggin.mp3", "video": "assets/music/06-beggin.mp4", "poster": "assets/music/06-beggin.jpg", "bpm": 140, "key": "Cm", "bars": 32, "exact": true },
+      { "title": "ANGRY BIRDS", "file": "assets/music/07-angry-birds.mp3", "video": "assets/music/07-angry-birds.mp4", "poster": "assets/music/07-angry-birds.jpg", "bpm": 152, "key": "Em", "bars": 32, "exact": true },
+      { "title": "FUNNY", "file": "assets/music/08-funny.mp3", "video": "assets/music/08-funny.mp4", "poster": "assets/music/08-funny.jpg", "bpm": 151, "key": "", "bars": 32, "exact": true },
+      { "title": "VONOFF1700", "file": "assets/music/09-vonoff1700.mp3", "video": "assets/music/09-vonoff1700.mp4", "poster": "assets/music/09-vonoff1700.jpg", "bpm": 162, "key": "C#m", "bars": 32, "exact": true },
+      { "title": "RUN DIS BACK", "file": "assets/music/10-run-dis-back.mp3", "video": "assets/music/10-run-dis-back.mp4", "poster": "assets/music/10-run-dis-back.jpg", "bpm": 170, "key": "G#m", "bars": 32, "exact": true },
+      { "title": "HALOWORLD", "file": "assets/music/11-haloworld.mp3", "video": "assets/music/11-haloworld.mp4", "poster": "assets/music/11-haloworld.jpg", "bpm": 173, "key": "B", "bars": 32, "exact": true },
+      { "title": "TOP COBAIN", "file": "assets/music/12-top-cobain.mp3", "video": "assets/music/12-top-cobain.mp4", "poster": "assets/music/12-top-cobain.jpg", "bpm": 174, "key": "D", "bars": 32, "exact": true },
+      { "title": "DO IT LIKE THAT", "file": "assets/music/13-do-it-like-that.mp3", "video": "assets/music/13-do-it-like-that.mp4", "poster": "assets/music/13-do-it-like-that.jpg", "bpm": 194, "key": "C#m", "bars": 32, "exact": true }
+    ]
+  }
+}
